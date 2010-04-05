@@ -21,6 +21,8 @@
 
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/languages_small.mk)
+# This is where we'd set a backup provider if we had one
+#$(call inherit-product, device/sample/products/backup_overlay.mk)
 $(call inherit-product, device/htc/sapphire/device_sapphire_us.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full.mk)
 
