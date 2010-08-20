@@ -19,6 +19,19 @@ DEVICE_PACKAGE_OVERLAYS := device/htc/sapphire/overlay
 PRODUCT_PACKAGES := \
     sensors.sapphire
 
+# The kernel
+PRODUCT_COPY_FILES += \
+    device/htc/sapphire/wlan.ko:system/lib/modules/wlan.ko
+
+ifeq ($(TARGET_PREBUILT_KERNEL),)
+LOCAL_KERNEL := device/htc/sapphire/kernel
+else
+LOCAL_KERNEL := $(TARGET_PREBUILT_KERNEL)
+endif
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_KERNEL):kernel
+
 # proprietary side of the device
 $(call inherit-product-if-exists, vendor/htc/sapphire/device_sapphire-vendor.mk)
 
